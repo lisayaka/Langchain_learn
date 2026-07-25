@@ -50,6 +50,31 @@ class Chapter04LearningMaterialsTest(unittest.TestCase):
             with self.subTest(item=item):
                 self.assertIn(item, source)
 
+    def test_notebook_cells_have_unique_ids(self):
+        notebook = self.load_notebook()
+        cell_ids = [cell.get("id") for cell in notebook["cells"]]
+
+        self.assertTrue(all(cell_ids))
+        self.assertEqual(len(cell_ids), len(set(cell_ids)))
+
+    def test_notebook_has_mapping_exercise_cell(self):
+        notebook = self.load_notebook()
+        exercise_cells = [
+            cell
+            for cell in notebook["cells"]
+            if cell.get("cell_type") == "code"
+            and "exercise" in cell.get("metadata", {}).get("tags", [])
+        ]
+
+        self.assertTrue(any(
+            all(item in "".join(cell["source"]) for item in (
+                "partial()",
+                "template.invoke()",
+                "model.invoke()",
+            ))
+            for cell in exercise_cells
+        ))
+
     def test_all_no_api_code_cells_execute(self):
         notebook = self.load_notebook()
         namespace = {"__name__": "__notebook_test__"}
