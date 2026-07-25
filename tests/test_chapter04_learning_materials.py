@@ -10,6 +10,9 @@ NOTEBOOK = ROOT / "chaper-04/04_message_prompt_guided_lab.ipynb"
 
 
 class Chapter04LearningMaterialsTest(unittest.TestCase):
+    def load_notebook(self):
+        return json.loads(NOTEBOOK.read_text(encoding="utf-8"))
+
     def test_archive_contains_all_questions_and_scores(self):
         text = ARCHIVE.read_text(encoding="utf-8")
         questions = re.findall(r"^## 第 (\d+) 题", text, re.MULTILINE)
@@ -21,6 +24,48 @@ class Chapter04LearningMaterialsTest(unittest.TestCase):
         self.assertIn("**总评：84/100**", text)
         self.assertIn("AIMessage(response)", text)
         self.assertIn("tool_call_id", text)
+
+    def test_notebook_has_required_learning_sections(self):
+        notebook = self.load_notebook()
+        self.assertEqual(notebook["nbformat"], 4)
+        self.assertEqual(notebook["nbformat_minor"], 5)
+
+        source = "\n".join(
+            "".join(cell.get("source", []))
+            for cell in notebook["cells"]
+        )
+        required = [
+            "# 第 04 章：消息与提示词模板",
+            "## 1. 课前诊断",
+            "## 2. 消息对象实验",
+            "## 3. 提示词模板实验",
+            "## 4. 多轮历史实验",
+            "## 5. 错误诊所",
+            "MessagesPlaceholder",
+            "history.extend",
+            "AIMessage(response)",
+            "tool_call_id",
+        ]
+        for item in required:
+            with self.subTest(item=item):
+                self.assertIn(item, source)
+
+    def test_all_no_api_code_cells_execute(self):
+        notebook = self.load_notebook()
+        namespace = {"__name__": "__notebook_test__"}
+        skipped_tags = {"requires-api", "exercise", "expected-error"}
+
+        for index, cell in enumerate(notebook["cells"]):
+            if cell.get("cell_type") != "code":
+                continue
+            tags = set(cell.get("metadata", {}).get("tags", []))
+            if tags & skipped_tags:
+                continue
+            source = "".join(cell.get("source", []))
+            try:
+                exec(compile(source, f"notebook-cell-{index}", "exec"), namespace)
+            except Exception as exc:
+                self.fail(f"无 API 单元 {index} 执行失败：{exc!r}")
 
 
 if __name__ == "__main__":
