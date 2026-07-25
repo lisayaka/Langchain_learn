@@ -75,6 +75,20 @@ class Chapter04LearningMaterialsTest(unittest.TestCase):
             for cell in exercise_cells
         ))
 
+    def test_real_api_cells_are_isolated_and_skippable(self):
+        notebook = self.load_notebook()
+        api_cells = [
+            cell for cell in notebook["cells"]
+            if "requires-api" in cell.get("metadata", {}).get("tags", [])
+        ]
+        self.assertGreaterEqual(len(api_cells), 1)
+
+        source = "\n".join("".join(cell["source"]) for cell in api_cells)
+        self.assertIn("DASHSCOPE_API_KEY", source)
+        self.assertIn("ChatTongyi", source)
+        self.assertIn("跳过真实模型调用", source)
+        self.assertNotIn("sk-", source)
+
     def test_all_no_api_code_cells_execute(self):
         notebook = self.load_notebook()
         namespace = {"__name__": "__notebook_test__"}
