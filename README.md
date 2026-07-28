@@ -12,20 +12,18 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `01-课件/` | 原始 PDF 课件及参考依赖清单 |
-| `chapter-02/` | 第 02 章已有 Notebook |
-| `chaper-04/` | 第 04 章引导式学习 Notebook；目录名为历史遗留拼写 |
-| `output/notes/` | 学习者问答归档与纠正记录 |
-| `output/pdf/` | 学会后的 A4 复习资料 |
+| `courseware/` | 原始 PDF 课件及参考依赖清单 |
+| `chapters/chapter-02/` | 第 02 章已有 Notebook |
+| `chapters/chapter-04/` | 第 04 章 Notebook、问答归档和复习资料 |
 | `tests/` | 学习材料结构与无 API 单元执行测试 |
-| `docs/superpowers/` | 第 04 章设计说明和实施计划 |
+| `docs/chapter-04/` | 第 04 章设计说明和实施计划 |
 | `AGENTS.md` | 后续章节的材料生成规范 |
 
 第 04 章主要入口：
 
-- `chaper-04/04_message_prompt_guided_lab.ipynb`
-- `output/notes/第04章-消息与提示词模板-问答归档.md`
-- `output/pdf/第04章-消息与提示词模板-A4复习.pdf`
+- `chapters/chapter-04/04-message-prompt-guided-lab.ipynb`
+- `chapters/chapter-04/notes/第04章-消息与提示词模板-问答归档.md`
+- `chapters/chapter-04/review/第04章-消息与提示词模板-A4复习.pdf`
 
 ## 环境准备
 
@@ -35,7 +33,7 @@
 uv sync --dev
 ```
 
-在 IDE 或 Notebook 客户端中选择项目生成的 `.venv/bin/python` 作为 Kernel。根目录 `pyproject.toml` 和 `uv.lock` 是当前项目的依赖来源；`01-课件/requirements.txt` 仅作为原课件附带的参考清单。
+在 IDE 或 Notebook 客户端中选择项目生成的 `.venv/bin/python` 作为 Kernel。根目录 `pyproject.toml` 和 `uv.lock` 是当前项目的依赖来源；`courseware/requirements.txt` 仅作为原课件附带的参考清单。
 
 ## 使用 Notebook
 

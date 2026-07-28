@@ -28,7 +28,7 @@
 
 路径：
 
-`chaper-04/04_message_prompt_guided_lab.ipynb`
+`chapters/chapter-04/04-message-prompt-guided-lab.ipynb`
 
 预计学习时间为 45～60 分钟。Notebook 是主学习材料，现有 A4 PDF 仅作为学会后的速查表。
 
@@ -36,7 +36,7 @@
 
 路径：
 
-`output/notes/第04章-消息与提示词模板-问答归档.md`
+`chapters/chapter-04/notes/第04章-消息与提示词模板-问答归档.md`
 
 内容包括全部 15 题、学习者原回答、单题评分、纠正与补充、总分和薄弱点总结。
 

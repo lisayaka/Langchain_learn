@@ -5,8 +5,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / "output/notes/第04章-消息与提示词模板-问答归档.md"
-NOTEBOOK = ROOT / "chaper-04/04_message_prompt_guided_lab.ipynb"
+ARCHIVE = ROOT / "chapters/chapter-04/notes/第04章-消息与提示词模板-问答归档.md"
+NOTEBOOK = ROOT / "chapters/chapter-04/04-message-prompt-guided-lab.ipynb"
 
 
 class Chapter04LearningMaterialsTest(unittest.TestCase):

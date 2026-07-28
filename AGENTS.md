@@ -12,10 +12,10 @@
 
 第 04 章是结构与质量基准：
 
-- `chaper-04/04_message_prompt_guided_lab.ipynb`
-- `output/notes/第04章-消息与提示词模板-问答归档.md`
+- `chapters/chapter-04/04-message-prompt-guided-lab.ipynb`
+- `chapters/chapter-04/notes/第04章-消息与提示词模板-问答归档.md`
 - `tests/test_chapter04_learning_materials.py`
-- `docs/superpowers/specs/2026-07-25-chapter-04-learning-material-design.md`
+- `docs/chapter-04/design.md`
 
 只复用教学结构和质量标准，不复制第四章的具体知识点、题目或答案。
 
@@ -25,7 +25,7 @@
 2. 明确学习者完成本章后应能独立完成什么，而不是罗列课件目录。
 3. 识别 3-6 个核心概念、关键数据流、常见误区和必须亲手完成的代码任务。
 4. 先列实施计划并征得用户确认，再创建或修改文件。
-5. 不修改 `01-课件/` 下的原始材料；已有复习 PDF 默认也不覆盖。
+5. 不修改 `courseware/` 下的原始材料；已有复习 PDF 默认也不覆盖。
 
 信息不足时先说明缺口。没有学习者真实回答时，可以生成诊断题和练习题，但禁止伪造“我的原回答”、评分、学习日期或模型运行结果。
 
@@ -33,9 +33,9 @@
 
 ### 1. 引导式 Notebook
 
-默认路径：`chapter-XX/XX_<topic>_guided_lab.ipynb`。
+默认路径：`chapters/chapter-XX/XX-<topic>-guided-lab.ipynb`。
 
-现有 `chaper-04/` 是历史遗留目录，不要为了修正拼写移动它；新章节使用 `chapter-XX/`。
+同一章节的问答归档放在 `notes/`，复习材料放在 `review/`。不要重新创建顶层 `output/` 目录。
 
 Notebook 默认安排 45-60 分钟，至少包含：
 
@@ -64,7 +64,7 @@ Notebook 默认安排 45-60 分钟，至少包含：
 
 每题应有明确考查点、参考答案和评分要点。答案可折叠或与题目分区，保证学习者能够先独立作答。
 
-如果用户已完成作答，再创建 `output/notes/第XX章-<主题>-问答归档.md`，严格保存：
+如果用户已完成作答，再创建 `chapters/chapter-XX/notes/第XX章-<主题>-问答归档.md`，严格保存：
 
 - 原问题；
 - 学习者原回答，不润色、不改写；

@@ -11,8 +11,8 @@
 ## Global Constraints
 
 - 不新增项目依赖，不修改 `pyproject.toml` 或 `uv.lock`。
-- 不修改 `01-课件/` 下的原始课件。
-- 不修改 `output/pdf/第04章-消息与提示词模板-A4复习.pdf`。
+- 不修改 `courseware/` 下的原始课件。
+- 不修改 `chapters/chapter-04/review/第04章-消息与提示词模板-A4复习.pdf`。
 - 无 API 学习单元不得访问网络。
 - 真实模型单元缺少 `DASHSCOPE_API_KEY` 时必须明确跳过，不得伪造结果。
 - 不输出、记录或归档 API Key。
@@ -21,13 +21,13 @@
 
 ## 文件结构
 
-- Create: `output/notes/第04章-消息与提示词模板-问答归档.md`
+- Create: `chapters/chapter-04/notes/第04章-消息与提示词模板-问答归档.md`
   - 只负责保存 15 道题的原问题、原回答、评分、纠正和总评。
-- Create: `chaper-04/04_message_prompt_guided_lab.ipynb`
+- Create: `chapters/chapter-04/04-message-prompt-guided-lab.ipynb`
   - 只负责引导式学习、实验、纠错和最终挑战。
 - Create: `tests/test_chapter04_learning_materials.py`
   - 验证两个交付物的结构、关键内容和无 API 单元可执行性。
-- Reference: `docs/superpowers/specs/2026-07-25-chapter-04-learning-material-design.md`
+- Reference: `docs/chapter-04/design.md`
   - 已确认的范围与验收标准。
 
 ---
@@ -36,7 +36,7 @@
 
 **Files:**
 - Create: `tests/test_chapter04_learning_materials.py`
-- Create: `output/notes/第04章-消息与提示词模板-问答归档.md`
+- Create: `chapters/chapter-04/notes/第04章-消息与提示词模板-问答归档.md`
 
 **Interfaces:**
 - Consumes: 下方“问答源数据”中的 15 道题。
@@ -54,8 +54,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / "output/notes/第04章-消息与提示词模板-问答归档.md"
-NOTEBOOK = ROOT / "chaper-04/04_message_prompt_guided_lab.ipynb"
+ARCHIVE = ROOT / "chapters/chapter-04/notes/第04章-消息与提示词模板-问答归档.md"
+NOTEBOOK = ROOT / "chapters/chapter-04/04-message-prompt-guided-lab.ipynb"
 
 
 class Chapter04LearningMaterialsTest(unittest.TestCase):
@@ -136,7 +136,7 @@ Expected: 归档测试 `PASS`。
 - [ ] **Step 5: 提交问答归档**
 
 ```bash
-rtk git add output/notes/第04章-消息与提示词模板-问答归档.md tests/test_chapter04_learning_materials.py
+rtk git add chapters/chapter-04/notes/第04章-消息与提示词模板-问答归档.md tests/test_chapter04_learning_materials.py
 rtk git commit -m "文档：归档第04章问答记录"
 ```
 
@@ -145,7 +145,7 @@ rtk git commit -m "文档：归档第04章问答记录"
 ### Task 2: 创建无 API 的引导式 Notebook 主线
 
 **Files:**
-- Create: `chaper-04/04_message_prompt_guided_lab.ipynb`
+- Create: `chapters/chapter-04/04-message-prompt-guided-lab.ipynb`
 - Modify: `tests/test_chapter04_learning_materials.py`
 
 **Interfaces:**
@@ -250,7 +250,7 @@ Notebook 开头包含：
 再链接归档：
 
 ```markdown
-完整答题记录：[第04章问答归档](../output/notes/第04章-消息与提示词模板-问答归档.md)
+完整答题记录：[第04章问答归档](notes/第04章-消息与提示词模板-问答归档.md)
 ```
 
 - [ ] **Step 5: 添加课前诊断与折叠答案**
@@ -465,7 +465,7 @@ Expected: 3 个测试全部 `PASS`。
 - [ ] **Step 11: 提交无 API 学习主线**
 
 ```bash
-rtk git add chaper-04/04_message_prompt_guided_lab.ipynb tests/test_chapter04_learning_materials.py
+rtk git add chapters/chapter-04/04-message-prompt-guided-lab.ipynb tests/test_chapter04_learning_materials.py
 rtk git commit -m "学习：新增消息与模板无API实验"
 ```
 
@@ -474,7 +474,7 @@ rtk git commit -m "学习：新增消息与模板无API实验"
 ### Task 3: 添加真实模型、最终挑战与扩展内容
 
 **Files:**
-- Modify: `chaper-04/04_message_prompt_guided_lab.ipynb`
+- Modify: `chapters/chapter-04/04-message-prompt-guided-lab.ipynb`
 - Modify: `tests/test_chapter04_learning_materials.py`
 
 **Interfaces:**
@@ -615,7 +615,7 @@ Expected: 4 个测试全部 `PASS`，且不会发起网络请求。
 Run:
 
 ```bash
-uv run python -c "import json; from pathlib import Path; p=Path('chaper-04/04_message_prompt_guided_lab.ipynb'); n=json.loads(p.read_text()); print('cells', len(n['cells']), 'nbformat', n['nbformat'])"
+uv run python -c "import json; from pathlib import Path; p=Path('chapters/chapter-04/04-message-prompt-guided-lab.ipynb'); n=json.loads(p.read_text()); print('cells', len(n['cells']), 'nbformat', n['nbformat'])"
 ```
 
 Expected: 输出单元数量和 `nbformat 4`。
@@ -631,7 +631,7 @@ Expected: 无输出，退出码为 0。
 - [ ] **Step 8: 提交最终学习材料**
 
 ```bash
-rtk git add chaper-04/04_message_prompt_guided_lab.ipynb tests/test_chapter04_learning_materials.py
+rtk git add chapters/chapter-04/04-message-prompt-guided-lab.ipynb tests/test_chapter04_learning_materials.py
 rtk git commit -m "学习：完善真实模型与综合练习"
 ```
 
