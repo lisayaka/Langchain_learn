@@ -24,6 +24,8 @@ class Chapter04LearningMaterialsTest(unittest.TestCase):
         self.assertIn("**总评：84/100**", text)
         self.assertIn("AIMessage(response)", text)
         self.assertIn("tool_call_id", text)
+        self.assertIn("## 薄弱点总结", text)
+        self.assertIn("调用阶段辨析", text)
 
     def test_notebook_has_required_learning_sections(self):
         notebook = self.load_notebook()

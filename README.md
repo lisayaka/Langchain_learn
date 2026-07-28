@@ -17,6 +17,8 @@
 | `chapters/chapter-04/` | 第 04 章 Notebook、问答归档和复习资料 |
 | `tests/` | 学习材料结构与无 API 单元执行测试 |
 | `docs/chapter-04/` | 第 04 章设计说明和实施计划 |
+| `docs/roadmap.md` | 真实课件规模、章节状态与学习计划 |
+| `docs/python-concepts-covered.md` | 已接触和待强化的 Python 特性 |
 | `AGENTS.md` | 后续章节的材料生成规范 |
 
 第 04 章主要入口：
@@ -67,4 +69,4 @@ uv run python -m unittest tests/test_chapter04_learning_materials.py -v
 
 ## 后续章节
 
-新增或整理章节前先阅读 `AGENTS.md`。后续模型应复用第 04 章的学习方式，但必须从对应原始课件和学习者真实回答出发，不能复制第四章的具体题目、答案或业务内容。
+新增或整理章节前先阅读 `AGENTS.md` 和 `docs/roadmap.md`。后续模型应复用第 04 章的学习方式，根据 `docs/python-concepts-covered.md` 调整 Python 讲解，并从对应原始课件和学习者真实回答出发，不能复制第四章的具体题目、答案或业务内容。
