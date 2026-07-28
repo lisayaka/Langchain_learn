@@ -87,7 +87,22 @@ class Chapter04LearningMaterialsTest(unittest.TestCase):
         self.assertIn("DASHSCOPE_API_KEY", source)
         self.assertIn("ChatTongyi", source)
         self.assertIn("跳过真实模型调用", source)
+        self.assertIn("type(exc).__name__", source)
+        self.assertIn("检查网络、API Key 和模型名称", source)
         self.assertNotIn("sk-", source)
+
+    def test_error_clinic_saves_complete_turn_and_explains_tool_message(self):
+        notebook = self.load_notebook()
+        sources_by_id = {
+            cell["id"]: "".join(cell.get("source", []))
+            for cell in notebook["cells"]
+        }
+
+        self.assertIn(
+            'history.extend([HumanMessage("新问题"), response])',
+            sources_by_id["answer-history"],
+        )
+        self.assertIn("ToolMessage` 是独立消息", sources_by_id["answer-tool-call"])
 
     def test_all_no_api_code_cells_execute(self):
         notebook = self.load_notebook()
